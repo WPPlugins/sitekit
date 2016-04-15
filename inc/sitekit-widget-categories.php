@@ -40,7 +40,7 @@ class Sitekit_Categories_Widget extends WP_Widget {
 		
 		$categories = wp_list_categories( $instance );
 		
-		echo $categories;
+		echo "\n".'<ul class="sitekit-categories">' ."\n". $categories ."\n". '</ul><!-- .sitekit-categories -->'."\n";
 		
 		echo $args['after_widget'];
 		echo SITEKIT_PLUGIN_POWERED;
@@ -60,11 +60,10 @@ class Sitekit_Categories_Widget extends WP_Widget {
 		$orderby_list = array( 
 			'name' => __( 'Name', 'sitekit' ),
 			'id' => __( 'ID', 'sitekit' )
-			
 		);
 		
 		$order_list = array(
-			'ASC'  => __( 'Ascending (A-Z)', 'sitekit' ),
+			'ASC' => __( 'Ascending (A-Z)', 'sitekit' ),
 			'DESC' => __( 'Descending (Z-A)', 'sitekit' )
 		);
 		

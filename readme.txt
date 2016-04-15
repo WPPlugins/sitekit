@@ -1,10 +1,10 @@
 === Sitekit ===
 Contributors: webvitaly
 Donate link: http://web-profile.com.ua/donate/
-Tags: widget, widgets, search, archive, archives, category, categories, shortcode, shortcodes, bloginfo
+Tags: widget, widgets, search, archive, archives, category, categories, pages, shortcode, shortcodes, bloginfo
 Requires at least: 3.0
 Tested up to: 5.0
-Stable tag: 1.0
+Stable tag: 1.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -12,7 +12,7 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 
 == Description ==
 
-> **[Speedup and protect WordPress](http://codecanyon.net/item/silver-bullet-pro/15171769?ref=webvitalii "Speedup and protect WordPress in a smart way")** |
+> **[Speedup and Protect WordPress](http://codecanyon.net/item/silver-bullet-pro/15171769?ref=webvitalii "Silver Bullet Pro - Speedup and Protect WordPress in a Smart Way")** |
 > **[Sitekit](http://web-profile.com.ua/wordpress/plugins/sitekit/ "Plugin page")** |
 > **[Donate](http://web-profile.com.ua/donate/ "Support the development")** |
 > **[GitHub](https://github.com/webvitalii/sitekit "Fork")**
@@ -21,6 +21,7 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 
 * Archives
 * Categories
+* Pages
 * Search
 
 = Shortcodes: =
@@ -78,6 +79,9 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 
 
 == Changelog ==
+
+= 1.1 - 2016.04.01 =
+* Added pages widgets.
 
 = 1.0 - 2016.03.30 =
 * initial release: Widgets: search, archives and categories. Shortcodes: archives, bloginfo and categories.
