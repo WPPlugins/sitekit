@@ -1,10 +1,10 @@
 === Sitekit ===
 Contributors: webvitaly
-Donate link: http://web-profile.com.ua/donate/
+Donate link: http://web-profile.net/donate/
 Tags: widget, widgets, search, archive, archives, category, categories, pages, shortcode, shortcodes, bloginfo
-Requires at least: 3.0
+Requires at least: 4.0
 Tested up to: 5.0
-Stable tag: 1.1
+Stable tag: 1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -13,9 +13,16 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 == Description ==
 
 > **[Speedup and Protect WordPress](http://codecanyon.net/item/silver-bullet-pro/15171769?ref=webvitalii "Silver Bullet Pro - Speedup and Protect WordPress in a Smart Way")** |
-> **[Sitekit](http://web-profile.com.ua/wordpress/plugins/sitekit/ "Plugin page")** |
-> **[Donate](http://web-profile.com.ua/donate/ "Support the development")** |
+> **[Sitekit](http://web-profile.net/wordpress/plugins/sitekit/ "Plugin page")** |
+> **[Donate](http://web-profile.net/donate/ "Support the development")** |
 > **[GitHub](https://github.com/webvitalii/sitekit "Fork")**
+
+= Settings: =
+
+* Google Analytics code
+* Show/hide google analytics code if user is logged in
+* Head code
+* Footer code
 
 = Widgets: =
 
@@ -26,9 +33,12 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 
 = Shortcodes: =
 
+* `[sitekit_posts]`
 * `[sitekit_archives]`
 * `[sitekit_categories]`
 * `[sitekit_bloginfo]`
+* `[sitekit_iframe]`
+
 
 [Shortcodes with params](https://wordpress.org/plugins/sitekit/other_notes/)
 
@@ -39,6 +49,14 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 
 
 == Other Notes ==
+
+= Parameters for [sitekit_posts]: =
+* **post_type** - show posts associated with certain type: `[sitekit_posts post_type="page"]`; by default posts are shown: `[sitekit_posts post_type="post"]`; Possible params: post | page | revision | attachment | nav_menu_item | any | your_custom_post_type
+* **orderby** - the column to use for ordering posts list: `[sitekit_posts orderby="id"]`; by default list is sorted by date: `[sitekit_posts orderby="date"]`; Possible params: modified | title | name | ID | rand
+* **order** - how to sort posts list: `[sitekit_posts order="DESC"]`; by default list is sorted by ascending order (A-Z): `[sitekit_posts order="ASC"]`;
+* **posts_per_page** - how many posts to show in the list: `[sitekit_posts posts_per_page="50"]`; by default: `[sitekit_posts posts_per_page="100"]`;
+
+[sitekit_posts] is based on [WP_Query class](https://codex.wordpress.org/Class_Reference/WP_Query).
 
 = Parameters for [sitekit_archives]: =
 * `[sitekit_archives]` - list of monthly archives links sorted by date;
@@ -78,12 +96,35 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo and cat
 [sitekit_bloginfo] is based on [bloginfo function](https://developer.wordpress.org/reference/functions/bloginfo/).
 
 
+= Parameters for [sitekit_iframe]: =
+
+* **src** - source of the iframe: `[sitekit_iframe src="http://www.youtube.com/embed/4qsGTXLnmKs"]`; by default src="http://www.youtube.com/embed/4qsGTXLnmKs";
+* **width** - width in pixels or in percents: `[sitekit_iframe width="100%"]` or `[sitekit_iframe width="600"]`; by default width="100%";
+* **height** - height in pixels: `[sitekit_iframe height="500"]`; by default height="500";
+* **scrolling** - with or without the scrollbar: `[sitekit_iframe scrolling="no"]`; by default scrolling="yes";
+* **frameborder** - with or without the frame border: `[sitekit_iframe frameborder="0"]`; by default frameborder="0";
+* **marginheight** - height of the margin: `[sitekit_iframe marginheight="0"]`; removed by default;
+* **marginwidth** - width of the margin: `[sitekit_iframe marginwidth="0"]`; removed by default;
+* **allowtransparency** - allows to set transparency of the iframe: `[sitekit_iframe allowtransparency="true"]`; removed by default;
+* **id** - allows to add the id of the iframe: `[sitekit_iframe id="custom_id"]`; removed by default;
+* **class** - allows to add the class of the iframe: `[sitekit_iframe class="custom_class"]`; by default class="iframe-class";
+* **style** - allows to add the css styles of the iframe: `[sitekit_iframe style="margin-left:-30px;"]`; removed by default;
+* **any_other_param** - allows to add new parameter of the iframe `[sitekit_iframe any_other_param="any_value"]`;
+* **any_other_empty_param** - allows to add new empty parameter of the iframe (like "allowfullscreen" on youtube) `[sitekit_iframe any_other_empty_param=""]`;
+
+
 == Changelog ==
 
-= 1.1 - 2016.04.01 =
+= 1.2 =
+* Added Google Analytics code setting
+* Added Show/hide google analytics code if user is logged in setting
+* Added Head code setting
+* Added Footer code setting
+
+= 1.1 =
 * Added pages widgets.
 
-= 1.0 - 2016.03.30 =
+= 1.0 =
 * initial release: Widgets: search, archives and categories. Shortcodes: archives, bloginfo and categories.
 
 

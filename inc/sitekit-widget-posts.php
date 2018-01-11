@@ -1,15 +1,15 @@
 <?php
 
-class Sitekit_Pages_Widget extends WP_Widget {
+class Sitekit_Posts_Widget extends WP_Widget {
 
 	/**
 	 * Register widget with WordPress.
 	 */
 	function __construct() {
 		parent::__construct(
-			'sitekit_pages_widget', // Base ID
-			__( 'Sitekit Pages', 'sitekit' ), // Name
-			array( 'description' => __( 'Sitekit Pages Widget', 'sitekit' ) ) // Args
+			'sitekit_posts_widget', // Base ID
+			__( 'Sitekit Posts', 'sitekit' ), // Name
+			array( 'description' => __( 'Sitekit Posts/Pages Widget', 'sitekit' ) ) // Args
 		);
 	}
 
@@ -32,23 +32,69 @@ class Sitekit_Pages_Widget extends WP_Widget {
 			echo $args['before_title'] . apply_filters( 'widget_title', $instance['title'] ). $args['after_title'];
 		}
 		
-		//$instance['include'] = explode(',', $instance['include']);
-		//$instance['exclude'] = explode(',', $instance['exclude']);
+		$atts_obj = $instance;
 		
-		$pages_array = get_pages( $instance ); // $instance
-		$pages_list = '';
+		$query_default_args = array(
+			'post_type' => 'post',
+			'posts_per_page' => 100, //get_option('posts_per_page'),
+			'paged' => 1,
+			'post_status' => 'publish',
+			'ignore_sticky_posts' => true,
+			//'category_name' => 'custom-cat',
+			'order' => 'DESC', // 'ASC'
+			'orderby' => 'date' // modified | title | name | ID | rand
+		);
+		$query_widget_args = array(
+			'orderby' => $instance['orderby'],
+			'order' => $instance['order'],
+			'hierarchical' => $instance['hierarchical'],
+			'child_of' => $instance['child_of'],
+			'include' => $instance['include'],
+			'exclude' => $instance['exclude'],
+			'exclude_tree' => $instance['exclude_tree'],
+			'authors' => $instance['authors'],
+			'number' =>  $instance['number']
+		);
+		$query_args = array_merge( $query_default_args, $query_widget_args );
 		
-		/*echo '<pre>';
-		var_dump($pages_array);
-		echo '</pre>';*/
+		$custom_query = new WP_Query( $query_args );
+		//echo '+++';
+		//print_r( $custom_query );
+		//echo '===';
+		print_r( $query_args );
 		
-		foreach( $pages_array as $page ) {
-			//$content = $page->post_content;
-			//$content = apply_filters( 'the_content', $content );
-			$pages_list .= '<li><a href="'.get_page_link( $page->ID ).'">'.$page->post_title.'</a></li>'."\n";
-		}
+		$posts_output = '';
+
+		if ( $custom_query->have_posts() ) :
+			$posts_output .= '<ul class="sitekit-posts">'."\n";
+			while( $custom_query->have_posts() ) : $custom_query->the_post();
+				$posts_output .= '<li>';
+				$posts_output .= '<a href="'. get_permalink() .'">'. get_the_title(). '</a>';
+				$posts_output .= '</li>'."\n";
+			endwhile;
+			$posts_output .= '</ul><!-- .sitekit-posts -->'."\n";
+			if ($custom_query->max_num_pages > 1) : // custom pagination
+				//$orig_query = $wp_query; // fix for pagination to work
+				//$wp_query = $custom_query;
+				/* ?>
+				<nav class="prev-next-posts">
+					<div class="prev-posts-link">
+						<?php echo get_next_posts_link( 'Older Entries', $custom_query->max_num_pages ); ?>
+					</div>
+					<div class="next-posts-link">
+						<?php echo get_previous_posts_link( 'Newer Entries' ); ?>
+					</div>
+				</nav>
+				<?php */
+				//$wp_query = $orig_query; // fix for pagination to work
+			endif;
+		 
+			wp_reset_postdata(); // reset the query 
+		else:
+			$posts_output .= '<p>'.__('Sorry, no posts matched your criteria.', 'sitekit').'</p>';
+		endif;
 		
-		echo "\n".'<ul class="sitekit-pages">'."\n".$pages_list."\n".'</ul><!-- .sitekit-pages -->'."\n";
+		echo "\n".$posts_output."\n";
 		
 		echo $args['after_widget'];
 		echo SITEKIT_PLUGIN_POWERED;
@@ -93,9 +139,9 @@ class Sitekit_Pages_Widget extends WP_Widget {
 
 <p>
 	<label><?php _e( 'Order by:', 'sitekit' ); ?><br>
-		<select class="widefat" name="<?php echo $this->get_field_name( 'sort_column' ); ?>">
+		<select class="widefat" name="<?php echo $this->get_field_name( 'orderby' ); ?>">
 			<?php foreach ( $sort_column_list as $option_value => $option_label ) { ?>
-				<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $instance['sort_column'], $option_value ); ?>><?php echo esc_html( $option_label ); ?></option>
+				<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $instance['orderby'], $option_value ); ?>><?php echo esc_html( $option_label ); ?></option>
 			<?php } ?>
 		</select>
 	</label>
@@ -103,9 +149,9 @@ class Sitekit_Pages_Widget extends WP_Widget {
 
 <p>
 	<label><?php _e( 'Sort order:', 'sitekit' ); ?><br>
-		<select class="widefat" name="<?php echo $this->get_field_name( 'sort_order' ); ?>">
+		<select class="widefat" name="<?php echo $this->get_field_name( 'order' ); ?>">
 			<?php foreach ( $sort_order_list as $option_value => $option_label ) { ?>
-				<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $instance['sort_order'], $option_value ); ?>><?php echo esc_html( $option_label ); ?></option>
+				<option value="<?php echo esc_attr( $option_value ); ?>" <?php selected( $instance['order'], $option_value ); ?>><?php echo esc_html( $option_label ); ?></option>
 			<?php } ?>
 		</select>
 	</label>
@@ -155,7 +201,7 @@ class Sitekit_Pages_Widget extends WP_Widget {
 </p>
 
 <p>
-	<label><?php _e( 'Number of pages to show:', 'sitekit' ); ?><br>
+	<label><?php _e( 'Number of posts to show:', 'sitekit' ); ?><br>
 		<input type="number" class="widefat" min="0" name="<?php echo $this->get_field_name( 'number' ); ?>" 
 			value="<?php echo esc_attr( $instance['number'] ); ?>">
 	</label>
@@ -177,8 +223,8 @@ class Sitekit_Pages_Widget extends WP_Widget {
 	 */
 	public function update( $new_instance, $instance ) {
 		$instance['title'] = trim(strip_tags($new_instance['title']));
-		$instance['sort_column'] = $new_instance['sort_column'];
-		$instance['sort_order'] = $new_instance['sort_order'];
+		$instance['orderby'] = $new_instance['orderby'];
+		$instance['order'] = $new_instance['order'];
 		
 		$instance['hierarchical'] = isset($new_instance['hierarchical']) ? 1 : 0;
 		
@@ -202,9 +248,9 @@ class Sitekit_Pages_Widget extends WP_Widget {
 	 */
 	private static function get_defaults() {
 		$defaults = array(
-			'title' => __( 'Pages', 'sitekit' ),
-			'sort_column' => 'post_title',
-			'sort_order' => 'ASC',
+			'title' => __( 'Posts', 'sitekit' ),
+			'orderby' => 'post_title',
+			'order' => 'ASC',
 			'hierarchical' => 1,
 			'child_of' => 0,
 			'include' => '',
@@ -215,11 +261,11 @@ class Sitekit_Pages_Widget extends WP_Widget {
 		);
 		return $defaults;
 	}
-	
+
 }
 
 
-function sitekit_pages_register_widget() {
-    register_widget( 'Sitekit_Pages_Widget' );
+function sitekit_posts_register_widget() {
+    register_widget( 'Sitekit_Posts_Widget' );
 }
-add_action( 'widgets_init', 'sitekit_pages_register_widget' );
+add_action( 'widgets_init', 'sitekit_posts_register_widget' );
